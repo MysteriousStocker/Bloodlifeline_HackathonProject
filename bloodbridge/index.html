@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Life Line - Home</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
+        .container { background: white; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); max-width: 1200px; width: 100%; overflow: hidden; }
+        .header { background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); color: white; text-align: center; padding: 40px 20px; }
+        .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; padding: 40px; }
+        .service-card { background: white; border-radius: 15px; padding: 30px; text-align: center; transition: 0.3s; border: 2px solid #f0f0f0; cursor: pointer; }
+        .service-card:hover { transform: translateY(-10px); border-color: #e74c3c; box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .icon { width: 70px; height: 70px; margin: 0 auto 15px; background: #e74c3c; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2em; color: white; }
+        .emergency-notice { background: #fff3cd; border-left: 5px solid #ffc107; padding: 15px; margin: 0 40px 20px; border-radius: 5px; color: #856404; font-weight: bold; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🩸 Blood Life Line</h1>
+            <p>Saving Lives Through Quick Donation</p>
+        </div>
+
+        <div class="emergency-notice">⚠️ Emergency Service - Available 24/7</div>
+
+        <div class="services">
+            <div class="service-card" onclick="navigate('registration')">
+                <div class="icon">📝</div>
+                <h2>Registration</h2>
+                <p>Register as a blood or organ donor.</p>
+            </div>
+            <div class="service-card" onclick="navigate('inventory')">
+                <div class="icon">📊</div>
+                <h2>Inventory Update</h2>
+                <p>Hospital real-time inventory management.</p>
+            </div>
+            <div class="service-card" onclick="navigate('availability')">
+                <div class="icon">🩸</div>
+                <h2>Blood Availability</h2>
+                <p>Check availability across hospitals.</p>
+            </div>
+            <div class="service-card" onclick="navigate('delivery')">
+                <div class="icon">🚑</div>
+                <h2>Driver Registration</h2>
+                <p>Join our delivery team.</p>
+            </div>
+            <div class="service-card" onclick="navigate('emergency')">
+                <div class="icon">🚨</div>
+                <h2>Emergency Contact</h2>
+                <p>Contact us 24/7 for urgent help.</p>
+            </div>
+            <div class="service-card" onclick="navigate('hospital')">
+                <div class="icon">🏥</div>
+                <h2>Hospital Portal</h2>
+                <p>Access hospital services and management.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function navigate(section) {
+            // Check if hospital portal requires authentication
+            if (section === 'hospital') {
+                const code = prompt('Enter Hospital Code to access Hospital Portal:');
+                if (code === null) {
+                    return;
+                }
+                if (code.trim() === 'Tech_Titans') {
+                    window.location.href = 'hospital-portal.html';
+                } else {
+                    alert('Invalid Hospital Code. Access Denied.');
+                }
+                return;
+            }
+            
+            const routes = {
+                'registration': 'registration.html',
+                'inventory': 'inventory.html',
+                'availability': 'blood-availability.html',
+                'delivery': 'driver-registration.html',
+                'emergency': 'emergency-contact.html',
+                'hospital': 'hospital-portal.html'
+            };
+            if(routes[section]) window.location.href = routes[section];
+        }
+    </script>
+    <div id="chat-container">
+    <div id="chat-header">
+        <span>🩸 Blood Bank Assistant</span>
+        <button id="close-chat">X</button>
+    </div>
+    <div id="chat-messages">
+        <div class="message bot-message">Hello! I can help connect hospitals with blood banks. How can I assist you today?</div>
+    </div>
+    <div id="chat-input-area">
+        <input type="text" id="chat-input" placeholder="Type a message...">
+        <button id="send-btn">Send</button>
+    </div>
+</div>
+<button id="chat-toggle-btn">💬 Chat</button>
+
+<style>
+    /* 1. The Floating Button */
+    #chat-toggle-btn {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background-color: #d32f2f; /* Blood Red */
+        color: white;
+        border: none;
+        padding: 15px 20px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-size: 16px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        z-index: 1000;
+        transition: transform 0.3s;
+    }
+    #chat-toggle-btn:hover { transform: scale(1.05); }
+
+    /* 2. The Chat Window (Hidden by default) */
+    #chat-container {
+        display: none; /* Hidden initially */
+        position: fixed;
+        bottom: 80px;
+        right: 20px;
+        width: 350px;
+        height: 450px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        z-index: 1000;
+        flex-direction: column;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+    }
+
+    /* 3. Header */
+    #chat-header {
+        background-color: #d32f2f;
+        color: white;
+        padding: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: bold;
+    }
+    #close-chat { background: none; border: none; color: white; cursor: pointer; font-size: 16px; }
+
+    /* 4. Messages Area */
+    #chat-messages {
+        flex: 1;
+        padding: 15px;
+        overflow-y: auto;
+        background-color: #f9f9f9;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .message { max-width: 80%; padding: 10px; border-radius: 8px; font-size: 14px; line-height: 1.4; }
+    .bot-message { align-self: flex-start; background-color: #e0e0e0; color: #333; }
+    .user-message { align-self: flex-end; background-color: #d32f2f; color: white; }
+
+    /* 5. Input Area */
+    #chat-input-area {
+        padding: 10px;
+        border-top: 1px solid #ddd;
+        display: flex;
+        gap: 5px;
+        background: white;
+    }
+    #chat-input {
+        flex: 1;
+        padding: 8px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        outline: none;
+    }
+    #send-btn {
+        background-color: #d32f2f;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+</style>
+
+<script>
+    // 1. Element Selection
+    const chatContainer = document.getElementById('chat-container');
+    const toggleBtn = document.getElementById('chat-toggle-btn');
+    const closeBtn = document.getElementById('close-chat');
+    const sendBtn = document.getElementById('send-btn');
+    const inputField = document.getElementById('chat-input');
+    const messagesArea = document.getElementById('chat-messages');
+
+    // 2. Toggle Chat Window
+    toggleBtn.addEventListener('click', () => {
+        chatContainer.style.display = chatContainer.style.display === 'flex' ? 'none' : 'flex';
+    });
+    closeBtn.addEventListener('click', () => {
+        chatContainer.style.display = 'none';
+    });
+
+    // 3. Send Message Logic
+    sendBtn.addEventListener('click', sendMessage);
+    inputField.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') sendMessage();
+    });
+
+    function sendMessage() {
+        const text = inputField.value.trim();
+        if (!text) return;
+
+        // Add User Message
+        addMessage(text, 'user-message');
+        inputField.value = '';
+
+        // Call the bot
+        generateBotResponse(text);
+    }
+
+    // 4. Add Message to UI
+    function addMessage(text, className) {
+        const msgDiv = document.createElement('div');
+        msgDiv.classList.add('message', className);
+        msgDiv.textContent = text;
+        messagesArea.appendChild(msgDiv);
+        messagesArea.scrollTop = messagesArea.scrollHeight;
+        return msgDiv; // We return this so we can remove it if needed (like the thinking bubble)
+    }
+
+    // 5. Generate Bot Response (Now uses your Local Server)
+    async function generateBotResponse(userText) {
+        const thinkingMessageDiv = addMessage("Thinking...", 'bot-message');
+
+        try {
+            // Send request to YOUR server, not Google directly
+            const response = await fetch('/api/chat', {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ message: userText })
+            });
+
+            const data = await response.json();
+
+            // Remove 'Thinking...'
+            thinkingMessageDiv.remove(); 
+
+            if (data.success) {
+                addMessage(data.reply, 'bot-message');
+            } else {
+                addMessage("Sorry, I'm having trouble responding right now.", 'bot-message');
+            }
+
+        } catch (error) {
+            console.error("Chat Error:", error);
+            thinkingMessageDiv.remove();
+            addMessage("Error connecting to server.", 'bot-message');
+        }
+    }
+</script>
+</body>
+</html>

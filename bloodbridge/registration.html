@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration - Blood Life Line</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #667eea; padding: 40px; display: flex; justify-content: center; }
+        .form-box { background: white; padding: 40px; border-radius: 15px; width: 100%; max-width: 500px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; color: #333; }
+        input, select, textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
+        .btn { width: 100%; padding: 12px; background: #e74c3c; color: white; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; }
+        .btn:hover { background: #c0392b; }
+    </style>
+</head>
+<body>
+    <div class="form-box">
+        <h2 style="text-align:center; color:#e74c3c;">📝 Registration</h2>
+        <form id="regForm">
+            <div class="form-group"><label>First Name</label><input type="text" id="fn" required></div>
+            <div class="form-group"><label>Last Name</label><input type="text" id="ln" required></div>
+            <div class="form-group"><label>Phone</label><input type="tel" id="ph" required></div>
+            <div class="form-group"><label>Email</label><input type="email" id="em" required></div>
+            
+            <div class="form-group">
+                <label>Interested In</label>
+                <select id="type" onchange="toggleFields()" required>
+                    <option value="user">Booking/Requesting Blood</option>
+                    <option value="blood">Donating Blood</option>
+                    <option value="organ">Donating Organ</option>
+                </select>
+            </div>
+
+            <div id="bloodSection" class="form-group" style="display:none;">
+                <label>Your Blood Group</label>
+                <select id="bg">
+                    <option value="A+">A+</option><option value="A-">A-</option>
+                    <option value="B+">B+</option><option value="B-">B-</option>
+                    <option value="O+">O+</option><option value="O-">O-</option>
+                    <option value="AB+">AB+</option><option value="AB-">AB-</option>
+                </select>
+            </div>
+
+            <div id="organSection" class="form-group" style="display:none;">
+                <label>Organ to Donate</label>
+                <select id="og">
+                    <option value="Kidney">Kidney</option><option value="Liver">Liver</option><option value="Eyes">Eyes</option>
+                </select>
+            </div>
+
+            <div class="form-group"><label>Address</label><textarea id="ad" required></textarea></div>
+            <button type="submit" class="btn">Register Now</button>
+            <a href="index.html" style="display:block; text-align:center; margin-top:15px; text-decoration:none; color:#667eea;">Back to Home</a>
+        </form>
+    </div>
+
+    <script>
+        function toggleFields() {
+            const type = document.getElementById('type').value;
+            document.getElementById('bloodSection').style.display = (type === 'blood') ? 'block' : 'none';
+            document.getElementById('organSection').style.display = (type === 'organ') ? 'block' : 'none';
+        }
+
+        document.getElementById('regForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const data = {
+                firstName: document.getElementById('fn').value,
+                lastName: document.getElementById('ln').value,
+                phone: document.getElementById('ph').value,
+                email: document.getElementById('em').value,
+                donorType: document.getElementById('type').value,
+                bloodGroup: document.getElementById('bg').value,
+                organType: document.getElementById('og').value,
+                address: document.getElementById('ad').value
+            };
+
+            const res = await fetch('/api/register', { 
+                method: 'POST', 
+                headers: {'Content-Type': 'application/json'}, 
+                body: JSON.stringify(data)
+            });
+
+            if(res.ok) { 
+                localStorage.setItem('currentUser', JSON.stringify(data));
+                alert("Registration Successful!");
+                // Return to booking if user was in the middle of one
+                if(localStorage.getItem('pendingBookingHospital')) {
+                    window.location.href = 'blood-availability.html';
+                } else {
+                    window.location.href = 'index.html';
+                }
+            }
+        };
+    </script>
+</body>
+</html>
